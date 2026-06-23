@@ -17,4 +17,11 @@ class UserTest < ActiveSupport::TestCase
     duplicado = User.new(email: "ana@example.com", password: "otra12345")
     assert_not duplicado.valid?
   end
+
+  test "no es valido con email de formato invalido" do
+    user = User.new(email: "esto-no-es-un-email", password: "secret123")
+    assert_not user.valid?
+    assert_includes user.errors[:email], "is invalid" 
+  end
+
 end
